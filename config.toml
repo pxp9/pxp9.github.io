@@ -82,9 +82,9 @@ social_image = "icons/github.svg"
 name = "Pepe Marquez"
 bio = "A Spanish software engineer"
 # The URL of avatar.
-avatar_url = "icons/github.svg"
+avatar_url = "images/pepe.jpeg"
 # Invert color in dark mode.
-avatar_invert = true
+avatar_invert = false
 
 # The social icons below the profile on the home page.
 # The `name` should be the file name of static/icons/*.svg or the icon name of https://simpleicons.org/
@@ -93,7 +93,7 @@ name = "github"
 url = "https://github.com/pxp9/"
 
 [[extra.profile.social]]
-name = "twitter"
+name = "x"
 url = "https://x.com/Pi_My_Rho"
 
 [[extra.profile.social]]

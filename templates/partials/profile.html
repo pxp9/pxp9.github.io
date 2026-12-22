@@ -1,15 +1,13 @@
 {% if config.extra.profile.avatar_url or config.extra.profile.name %}
 <div class="mb-16 flex items-start">
   {% if config.extra.profile.avatar_url %}
-  <div
-    class="not-prose mr-5 shrink-0 rounded-full border-[0.5px] border-black/10 bg-white/50 p-3 shadow dark:bg-white/[15%]"
-  >
-    <img
-      class="{% if config.extra.profile.avatar_invert %}dark:invert{% endif %} my-0 aspect-square w-16 rounded-full !bg-black/5 hover:animate-spin"
-      src="{{ get_url(path=config.extra.profile.avatar_url) }}"
-      alt="{{ config.extra.profile.name | default(value=config.title) }}"
-    />
-  </div>
+  <img
+    class="{% if config.extra.profile.avatar_invert %}dark:invert {% endif %}not-prose mr-5 aspect-square shrink-0 rounded-full hover:animate-spin"
+    width="90"
+    height="90"
+    src="{{ get_url(path=config.extra.profile.avatar_url) }}"
+    alt="{{ config.extra.profile.name | default(value=config.title) }}"
+  />
   {% endif %}<!---->
 
   {% if config.extra.profile.name %}

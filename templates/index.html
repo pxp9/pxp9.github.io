@@ -1,4 +1,3 @@
-{% import "macros.html" as macros %}
 <!doctype html>
 <html class="not-ready lg:text-base" lang="{{ lang }}">
   {% include "partials/head.html" %}
@@ -6,7 +5,7 @@
     {% include "partials/header.html" %}
 
     <!-- Body Start inject -->
-    {% include "injects/body_start.html" ignore missing %}
+    {% include "injects/body_start.html" %}
 
     <main
       class="prose prose-neutral relative mx-auto min-h-[calc(100%-9rem)] max-w-3xl break-words px-4 pb-16 pt-32 dark:prose-invert prose-pre:rounded-lg prose-img:rounded-lg"
@@ -25,6 +24,6 @@
     {% include "partials/footer.html" %}
 
     <!-- Body End inject -->
-    {% include "injects/body_end.html" ignore missing %}
+    {% include "injects/body_end.html" %}
   </body>
 </html>

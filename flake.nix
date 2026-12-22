@@ -1,15 +1,14 @@
 {
-  description = "A Nix-flake-based Elixir development environment";
+  description = "Zola blog development environment";
 
   inputs.nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
   outputs =
-    { self, nixpkgs }@inputs:
+    { self, nixpkgs }:
     let
       supportedSystems = [
         "x86_64-linux"
         "aarch64-linux"
-        "x86_64-darwin"
         "aarch64-darwin"
       ];
       forEachSupportedSystem =
@@ -17,6 +16,7 @@
         nixpkgs.lib.genAttrs supportedSystems (
           system:
           f {
+            inherit system;
             pkgs = import nixpkgs {
               inherit system;
               config.allowUnfree = true;
@@ -25,17 +25,16 @@
         );
     in
     {
+      packages = forEachSupportedSystem ({ pkgs, ... }: { inherit (pkgs) zola; });
+
       devShells = forEachSupportedSystem (
-        { pkgs }:
+        { pkgs, system }:
         {
           default = pkgs.mkShell {
-            overlays = [];
-            packages =
-              with pkgs;
-              [
-                zola
-                opencode
-              ];
+            packages = [
+              self.packages.${system}.zola
+              pkgs.opencode
+            ];
           };
         }
       );

@@ -1,11 +1,13 @@
-{% extends "index.html" %}<!---->
+{% extends "index.html" %}
 {% block main %}<!---->
 
 <h1 class="mb-16">{{ page.title }}</h1>
 
 {% set section = get_section(path=page.extra.section) %}<!---->
 
-{% for year, posts in section.pages | group_by(attribute="year") %}
+{% set years = section.pages | group_by(attribute="year") %}
+{% for year in years | keys | sort | reverse %}
+{% set posts = years[year] %}
 <h2>{{ year }} <sup class="opacity-60">{{ posts | length }}</sup></h2>
 
 <div class="not-prose pl-6">

@@ -1,4 +1,3 @@
-{% import "macros.html" as macros %}
 <head>
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -6,7 +5,7 @@
 
   <!-- Title -->
   <title>
-    {% if page.title %}{{ page.title }} - {{ config.title }}{% else %}{{ config.title }}{% endif %}
+    {% if page?.title %}{{ page.title }} - {{ config.title }}{% else %}{{ config.title }}{% endif %}
   </title>
 
   <!-- Meta -->
@@ -14,9 +13,9 @@
 
   {% if page %}
   <!-- Author -->
-  {% set page_title = page.title | default(value=config.title) %}
+  {% set page_title = page.title or config.title %}
   <!---->
-  {% set description = page.description | default(value=page_title) %}
+  {% set description = page.description or page_title %}
   <!---->
   {% if page.authors | length > 0 %}
   <!---->
@@ -36,7 +35,7 @@
   <meta property="og:site_name" content="{{ config.title }}" />
   <meta property="og:description" content="{{ description }}" />
   <meta property="og:url" content="{{ page.permalink }}" />
-  {% if page.extra.cover.image %}
+  {% if page.extra.cover?.image %}
   <!---->
   {% set image = page.extra.cover.image %}
   <!---->
@@ -78,7 +77,7 @@
     }
   </style>
 
-  {% if section.path is defined and section.path == "/" %}
+  {% if section?.path == "/" %}
   <!-- Avatar -->
   {% if config.extra.profile.avatar_url %}
   <link rel="preload" as="image" href="{{ get_url(path=config.extra.profile.avatar_url) }}" />
@@ -88,7 +87,7 @@
   {% if config.extra.profile.social %}
   <!---->
   {% for social in config.extra.profile.social %}
-  <link rel="preload" as="image" href="{{ macros::get_social_icon(icon=social.name) }}" />
+  <link rel="preload" as="image" href="{{ <social_icon_url icon={social.name} /> }}" />
   {% endfor %}
   <!---->
   {% endif %}
@@ -99,7 +98,7 @@
   <link rel="preload" as="image" href="{{ get_url(path=`icons/theme.svg`) }}" />
 
   <!-- Math -->
-  {% if page.extra.math | default(value=config.extra.math) %}
+  {% if page?.extra?.math | default(value=config.extra.math) %}
   <!---->
   {% include "partials/math.html" %}
   <!---->
@@ -107,7 +106,7 @@
   <!---->
 
   <!-- Mermaid -->
-  {% if page.extra.mermaid | default(value=config.extra.mermaid) %}
+  {% if page?.extra?.mermaid | default(value=config.extra.mermaid) %}
   <!---->
   {% include "partials/mermaid.html" %}
   <!---->
@@ -140,8 +139,8 @@
   {% endif %}
 
   <!-- Canonical -->
-  <link rel="canonical" href="{{ page.permalink | default(value=get_url(path=``)) }}" />
+  <link rel="canonical" href="{{ page?.permalink | default(value=get_url(path=``)) }}" />
 
   <!-- Head inject -->
-  {% include "injects/head.html" ignore missing %}
+  {% include "injects/head.html" %}
 </head>

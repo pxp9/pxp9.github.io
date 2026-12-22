@@ -1,3 +1,4 @@
+{% component admonition(type, title="") %}
 {% if type == "note" %} {% set admonition_bg = "rgba(68, 138, 255, 0.1)" %}<!---->
 {% elif type == "abstract" %} {% set admonition_bg = "rgba(0, 176, 255, 0.1)" %}<!---->
 {% elif type == "info" %} {% set admonition_bg = "rgba(83, 211, 230, 0.1)" %}<!---->
@@ -23,7 +24,8 @@
     >
       {{ type | safe }}
     </div>
-    <span><strong>{{ title | default(value=type | title) }}</strong></span>
+    <span><strong>{{ title or (type | title) }}</strong></span>
   </div>
   <div class="pl-4">{{ body | markdown | safe }}</div>
 </div>
+{% endcomponent admonition %}

@@ -1,7 +1,7 @@
 +++
-title = "Shortcodes"
+title = "Template components"
 date = "2022-10-20"
-description = "The Kita theme shortcodes."
+description = "Using Tera components in the Kita theme."
 draft = true
 [taxonomies]
 tags = ["markdown", "css", "html"]
@@ -9,9 +9,7 @@ tags = ["markdown", "css", "html"]
 mermaid = true
 +++
 
-The Kita theme providers multiple shortcodes.
-
-Never heard of shortcodes? See [Zola documentation](https://www.getzola.org/documentation/content/shortcodes/) for more information.
+Zola 0.23 replaces shortcodes with [Tera components](https://keats.github.io/tera/#components).
 
 ## Mermaid
 
@@ -26,10 +24,10 @@ mermaid = true
 +++
 ```
 
-Then you can use the `mermaid()` shortcodes like:
+Use the `mermaid` component like this:
 
 ```markdown
-{%/* mermaid() */%}
+{% raw %}{% <mermaid> %}
 
 graph TD;
 A-->B;
@@ -37,12 +35,12 @@ A-->C;
 B-->D;
 C-->D;
 
-{%/* end */%}
+{% </mermaid> %}{% endraw %}
 ```
 
 This will be rendered as:
 
-{% mermaid() %}
+{% <mermaid> %}
 
 graph TD;
 A-->B;
@@ -50,14 +48,14 @@ A-->C;
 B-->D;
 C-->D;
 
-{% end %}
+{% </mermaid> %}
 
-In addition, you can use code block inside `mermaid()` shortcodes and the code block will be ignored.
+You can also wrap the diagram in a fenced code block. The `mermaid` component strips the fences.
 
 The code block prevents formatter from breaking mermaid's formatting.
 
 ````markdown
-{%/* mermaid() */%}
+{% raw %}{% <mermaid> %}
 
 ```mermaid
 sequenceDiagram
@@ -73,12 +71,12 @@ sequenceDiagram
     Bob-->>John: Jolly good!
 ```
 
-{%/* end */%}
+{% </mermaid> %}{% endraw %}
 ````
 
 This will be rendered as:
 
-{% mermaid() %}
+{% <mermaid> %}
 
 ```mermaid
 sequenceDiagram
@@ -94,78 +92,76 @@ sequenceDiagram
     Bob-->>John: Jolly good!
 ```
 
-{% end %}
+{% </mermaid> %}
 
 ## Admonition
 
-The `admonition()` shortcode displays a banner to help you put notice in your page.
-
-You can use the `admonition()` shortcode like:
+The `admonition` component displays a notice:
 
 ```markdown
-{%/* admonition(type="tip", title="tip") */%}
+{% raw %}{% <admonition type="tip" title="tip"> %}
 The `tip` admonition.
-{%/* end */%}
+{% </admonition> %}{% endraw %}
 ```
 
-The admonition shortcode has 12 different types:
+The `admonition` component supports 12 types:
 
-{% admonition(type="note", title="note") %}
+{% <admonition type="note" title="note"> %}
 The `note` admonition.
-{% end %}
+{% </admonition> %}
 
-{% admonition(type="abstract", title="abstract") %}
+{% <admonition type="abstract" title="abstract"> %}
 The `abstract` admonition.
-{% end %}
+{% </admonition> %}
 
-{% admonition(type="info", title="info") %}
+{% <admonition type="info" title="info"> %}
 The `info` admonition.
-{% end %}
+{% </admonition> %}
 
-{% admonition(type="tip", title="tip") %}
+{% <admonition type="tip" title="tip"> %}
 The `tip` admonition.
-{% end %}
+{% </admonition> %}
 
-{% admonition(type="success", title="success") %}
+{% <admonition type="success" title="success"> %}
 The `success` admonition.
-{% end %}
+{% </admonition> %}
 
-{% admonition(type="question", title="question") %}
+{% <admonition type="question" title="question"> %}
 The `question` admonition.
-{% end %}
+{% </admonition> %}
 
-{% admonition(type="warning", title="warning") %}
+{% <admonition type="warning" title="warning"> %}
 The `warning` admonition.
-{% end %}
+{% </admonition> %}
 
-{% admonition(type="failure", title="failure") %}
+{% <admonition type="failure" title="failure"> %}
 The `failure` admonition.
-{% end %}
+{% </admonition> %}
 
-{% admonition(type="abstract", title="danger") %}
+{% <admonition type="danger" title="danger"> %}
 The `danger` admonition.
-{% end %}
+{% </admonition> %}
 
-{% admonition(type="bug", title="bug") %}
+{% <admonition type="bug" title="bug"> %}
 The `bug` admonition.
-{% end %}
+{% </admonition> %}
 
-{% admonition(type="example", title="example") %}
+{% <admonition type="example" title="example"> %}
 The `example` admonition.
-{% end %}
+{% </admonition> %}
 
-{% admonition(type="quote", title="quote") %}
+{% <admonition type="quote" title="quote"> %}
 The `quote` admonition.
-{% end %}
+{% </admonition> %}
 
 ## Gallery
 
-The `gallery()` shortcode is very simple html-only clickable picture gallery that displays all images from the page assets.
+The `gallery` component displays the page’s JPG and PNG assets as clickable thumbnails.
 
 It's from [Zola documentation](https://www.getzola.org/documentation/content/image-processing/)
 
 ```markdown
-{{/* gallery() */}}
+{% raw %}{{ <gallery /> }}{% endraw %}
 ```
 
-{{ gallery() }}
+{{ <gallery /> }}

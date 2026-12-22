@@ -49,7 +49,7 @@ Let me tell you why this is a terrible idea. This algorithm is super slow,
 because it does extra computations which are already computed and it does not store
 any result.
 
-{% mermaid() %}
+{% <mermaid> %}
 
     flowchart TB;
     root["$$F_{n}$$"]
@@ -66,7 +66,7 @@ any result.
     f2-->f21;
     f2-->f22;
 
-{% end %}
+{% </mermaid> %}
 
 As you can see from this example, the complexity of this algorithm grows exponentially $O(2^n)$.
 Notice that we are doing multiple times the same computation $F_{n-2}$ or $F_{n-3}$.
@@ -149,7 +149,7 @@ Elixir O(2^n) Algorithm Memo             1.48 M
 Elixir O(2^n) Algorithm               0.00000 M - 24065479.81x slower +16.21 s
 ```
 
-{% mermaid() %}
+{% <mermaid> %}
 
 ---
 config:
@@ -164,7 +164,7 @@ xychart
     bar [1622000, -1000000, 105.33, -1000000 ]
     bar [-1000000, 1.150, -1000000, 0.88]
 
-{% end %}
+{% </mermaid> %}
 
 For each input we flush the memoization cache, because it will be unfair if we
 leave it, since it will not compute every N at least once.
@@ -190,7 +190,7 @@ One trick we can do is to store the previous 2 numbers as parameters of the recu
 
 This implementation still uses the same mathematical principle, but it does less iterations, and it uses way more less storage since it just needs to store the 2 previous fibonacci numbers.
 
-{% mermaid() %}
+{% <mermaid> %}
 
     flowchart LR;
     root["$$F_{n}$$"]
@@ -202,7 +202,7 @@ This implementation still uses the same mathematical principle, but it does less
     f1-->f2;
     f2-->f01;
     f01-->f0;
-{% end %}
+{% </mermaid> %}
 
 
 ### What about another math approach ?
@@ -502,7 +502,7 @@ Elixir O(N) Algorithm                     1.15 M - 6.74x slower +740.83 ns
 Rust O(N) Algorithm expanding nums      0.0940 M - 82.44x slower +10504.15 ns
 ```
 
-{% mermaid() %}
+{% <mermaid> %}
 
 ---
 config:
@@ -518,9 +518,9 @@ xychart
     bar [-1000, 531, -1000 , 71, 1101]
 
 
-{% end %}
+{% </mermaid> %}
 
-{% mermaid() %}
+{% <mermaid> %}
 
 ---
 config:
@@ -535,9 +535,9 @@ xychart
     bar [230, -1000, 224 ,-1000, -1000]
     bar [-1000, 533, -1000 , 1259, 904]
 
-{% end %}
+{% </mermaid> %}
 
-{% mermaid() %}
+{% <mermaid> %}
 
 ---
 config:
@@ -552,7 +552,7 @@ xychart
     bar [419,-1000, -1000]
     bar [-1000 , 1928, 924]
 
-{% end %}
+{% </mermaid> %}
 
 The conclusion we can make here is that for really small inputs Rust NIF is
 worth it to use even if Elixir wins for input 1 because it is a clause in the
@@ -626,7 +626,7 @@ Rust O(N) Algorithm expanding nums          0.44
 Elixir O(N) Algorithm                       0.23 - 1.93x slower +2.09 s
 ```
 
-{% mermaid() %}
+{% <mermaid> %}
 
 ---
 config:
@@ -641,9 +641,9 @@ xychart
     bar [-1, 0.33374, -1 , 2.25, -1, 11.24]
     bar [0.72812, -1, 4.43 ,-1, 12.54, -1]
 
-{% end %}
+{% </mermaid> %}
 
-{% mermaid() %}
+{% <mermaid> %}
 
 ---
 config:
@@ -658,7 +658,7 @@ xychart
     bar [ -1 , 98.4 ]
     bar [42.6  ,-1 ]
 
-{% end %}
+{% </mermaid> %}
 
 This is really interesting result, since it seems Rust expanding nums it pays the overhead by winning Elixir to all the inputs except for 2 million, I believe why Elixir wins in 2 million input is because some sort of reallocation optimization which is not in Rust.
 

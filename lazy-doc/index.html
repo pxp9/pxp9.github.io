@@ -32,7 +32,7 @@
   <meta property="og:title" content="Lazy Doc, Your documentation tool has arrived." />
   <meta property="og:site_name" content="Software Engineer Oasis" />
   <meta property="og:description" content="An AI empowered documentation tool." />
-  <meta property="og:url" content="https:&#x2F;&#x2F;pmarquez.net&#x2F;lazy-doc&#x2F;" />
+  <meta property="og:url" content="https://pmarquez.net/lazy-doc/" />
   
   <!---->
   
@@ -88,10 +88,11 @@
   
 
   <!-- Canonical -->
-  <link rel="canonical" href="https:&#x2F;&#x2F;pmarquez.net&#x2F;lazy-doc&#x2F;" />
+  <link rel="canonical" href="https://pmarquez.net/lazy-doc/" />
 
   <!-- Head inject -->
   
+
 </head>
 
   <body class="text-black duration-200 ease-out dark:text-white">
@@ -202,6 +203,7 @@
       </ul>
       <!-- Header Nav inject -->
       
+
     </nav>
     
   </div>
@@ -211,6 +213,7 @@
     <!-- Body Start inject -->
     
 
+
     <main
       class="prose prose-neutral relative mx-auto min-h-[calc(100%-9rem)] max-w-3xl break-words px-4 pb-16 pt-32 dark:prose-invert prose-pre:rounded-lg prose-img:rounded-lg"
     >
@@ -219,13 +222,14 @@
   <!-- Page Start inject -->
   
 
+
   <header class="mb-16">
     <h1 class="!my-0 pb-2.5">Lazy Doc, Your documentation tool has arrived.</h1>
     <div class="text-sm antialiased opacity-60">
   
   <time>2025-03-04</time>
   <span class="mx-1">&middot;</span>
-  <span>11min</span>
+  <span>9min</span>
   <!---->
   <!---->
   <!---->
@@ -236,6 +240,7 @@
   
   <!-- Page Info inject -->
   
+
 </div>
 
   </header>
@@ -435,10 +440,10 @@ to implement it this way.</p>
 first, let's explain what an AST is. An AST is a data structure which contains
 the syntax of the code, in fact it stands for <em>Abstract Syntax Tree</em>.</p>
 <p>In Elixir an AST has always the same pattern.</p>
-<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);"><code data-lang="elixir"><span class="giallo-l"><span>{</span><span style="color: light-dark(#005CC5, #79B8FF);">:</span><span style="color: light-dark(#005CC5, #79B8FF);">defmodule</span><span style="color: light-dark(#D73A49, #F97583);"> =</span><span> name</span><span>,</span><span> [</span><span style="color: light-dark(#D73A49, #F97583);">..</span><span>.</span><span>]</span><span style="color: light-dark(#D73A49, #F97583);"> =</span><span> meta</span><span>,</span><span> [</span><span style="color: light-dark(#D73A49, #F97583);">..</span><span>.</span><span>]</span><span style="color: light-dark(#D73A49, #F97583);"> =</span><span> children </span><span>}</span><span style="color: light-dark(#D73A49, #F97583);"> =</span><span> node</span></span></code></pre>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="elixir"><span class="giallo-l"><span>{</span><span style="color: light-dark(#005CC5, #79B8FF);">:</span><span style="color: light-dark(#005CC5, #79B8FF);">defmodule</span><span style="color: light-dark(#D73A49, #F97583);"> =</span><span> name</span><span>,</span><span> [</span><span style="color: light-dark(#D73A49, #F97583);">..</span><span>.</span><span>]</span><span style="color: light-dark(#D73A49, #F97583);"> =</span><span> meta</span><span>,</span><span> [</span><span style="color: light-dark(#D73A49, #F97583);">..</span><span>.</span><span>]</span><span style="color: light-dark(#D73A49, #F97583);"> =</span><span> children </span><span>}</span><span style="color: light-dark(#D73A49, #F97583);"> =</span><span> node</span></span></code></pre>
 <p>So you get the AST of file, via <code>Code.string_to_quote()</code> function.</p>
 <p>For instance this module, it will have the corresponding AST</p>
-<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);"><code data-lang="elixir"><span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">defmodule</span><span style="color: light-dark(#6F42C1, #B392F0);"> Example</span><span style="color: light-dark(#D73A49, #F97583);"> do</span></span>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="elixir"><span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">defmodule</span><span style="color: light-dark(#6F42C1, #B392F0);"> Example</span><span style="color: light-dark(#D73A49, #F97583);"> do</span></span>
 <span class="giallo-l"><span style="color: light-dark(#6A737D, #6A737D);">  @doc &quot;</span><span style="color: light-dark(#6A737D, #6A737D);">converts to string</span><span style="color: light-dark(#6A737D, #6A737D);">&quot;</span></span>
 <span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">  def</span><span style="color: light-dark(#6F42C1, #B392F0);"> number</span><span>(</span><span>n</span><span>)</span><span style="color: light-dark(#D73A49, #F97583);"> do</span></span>
 <span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">    Kernel</span><span>.</span><span style="color: light-dark(#6F42C1, #B392F0);">to_string</span><span>(</span><span>n</span><span>)</span></span>
@@ -446,7 +451,7 @@ the syntax of the code, in fact it stands for <em>Abstract Syntax Tree</em>.</p>
 <span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">end</span></span></code></pre>
 <p><em>Note: you can experiment with <a href="https://pmarquez.net/lazy-doc/ast.ninja">ast.ninja site</a> if you want to
 experiment with ASTs</em></p>
-<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);"><code data-lang="elixir"><span class="giallo-l"><span>    {</span><span style="color: light-dark(#005CC5, #79B8FF);">:</span><span style="color: light-dark(#005CC5, #79B8FF);">defmodule</span><span>,</span><span> [</span><span style="color: light-dark(#005CC5, #79B8FF);">line</span><span style="color: light-dark(#005CC5, #79B8FF);">:</span><span style="color: light-dark(#005CC5, #79B8FF);"> 1</span><span>]</span><span>,</span></span>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="elixir"><span class="giallo-l"><span>    {</span><span style="color: light-dark(#005CC5, #79B8FF);">:</span><span style="color: light-dark(#005CC5, #79B8FF);">defmodule</span><span>,</span><span> [</span><span style="color: light-dark(#005CC5, #79B8FF);">line</span><span style="color: light-dark(#005CC5, #79B8FF);">:</span><span style="color: light-dark(#005CC5, #79B8FF);"> 1</span><span>]</span><span>,</span></span>
 <span class="giallo-l"><span>     [</span></span>
 <span class="giallo-l"><span>       {</span><span style="color: light-dark(#005CC5, #79B8FF);">:</span><span style="color: light-dark(#005CC5, #79B8FF);">__aliases__</span><span>,</span><span> [</span><span style="color: light-dark(#005CC5, #79B8FF);">line</span><span style="color: light-dark(#005CC5, #79B8FF);">:</span><span style="color: light-dark(#005CC5, #79B8FF);"> 1</span><span>]</span><span>,</span><span> [</span><span style="color: light-dark(#005CC5, #79B8FF);">:</span><span style="color: light-dark(#005CC5, #79B8FF);">Example</span><span>]</span><span>}</span><span>,</span></span>
 <span class="giallo-l"><span>       [</span></span>
@@ -476,7 +481,7 @@ experiment with ASTs</em></p>
 <span class="giallo-l"><span>     ]</span><span>}</span></span></code></pre>
 <p>You can just pattern match the node you want and get the code from that node.
 for example:</p>
-<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);"><code data-lang="elixir"><span class="giallo-l"><span>{</span><span style="color: light-dark(#005CC5, #79B8FF);">:</span><span style="color: light-dark(#005CC5, #79B8FF);">def</span><span style="color: light-dark(#D73A49, #F97583);"> =</span><span> name</span><span>,</span><span> [</span><span style="color: light-dark(#D73A49, #F97583);">..</span><span>.</span><span>]</span><span style="color: light-dark(#D73A49, #F97583);"> =</span><span> meta</span><span>,</span><span> [</span><span style="color: light-dark(#D73A49, #F97583);">..</span><span>.</span><span>]</span><span style="color: light-dark(#D73A49, #F97583);"> =</span><span> children </span><span>}</span><span style="color: light-dark(#D73A49, #F97583);"> =</span><span> ast_fun</span></span></code></pre>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="elixir"><span class="giallo-l"><span>{</span><span style="color: light-dark(#005CC5, #79B8FF);">:</span><span style="color: light-dark(#005CC5, #79B8FF);">def</span><span style="color: light-dark(#D73A49, #F97583);"> =</span><span> name</span><span>,</span><span> [</span><span style="color: light-dark(#D73A49, #F97583);">..</span><span>.</span><span>]</span><span style="color: light-dark(#D73A49, #F97583);"> =</span><span> meta</span><span>,</span><span> [</span><span style="color: light-dark(#D73A49, #F97583);">..</span><span>.</span><span>]</span><span style="color: light-dark(#D73A49, #F97583);"> =</span><span> children </span><span>}</span><span style="color: light-dark(#D73A49, #F97583);"> =</span><span> ast_fun</span></span></code></pre>
 <p>In <code>ast_fun</code> we have the sub ast of that function we just need to convert it
 back to code and send it to analyze with AI, but just if it is not documented.</p>
 <p>And you know that <code>number</code> function is in the <code>Example</code> module because it was in
@@ -495,7 +500,7 @@ differs? The answer is <strong>YES</strong>, but does this make sense in the POV
 documentation. Think for a moment of what coding situation would you use the
 same name with different arities.</p>
 <p>Let's take a look this example:</p>
-<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);"><code data-lang="elixir"><span class="giallo-l"></span>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="elixir"><span class="giallo-l"></span>
 <span class="giallo-l"><span style="color: light-dark(#6A737D, #6A737D);">##</span><span style="color: light-dark(#6A737D, #6A737D);"> Look this function, does make sense if you hide the other functions ?</span></span>
 <span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">def</span><span style="color: light-dark(#6F42C1, #B392F0);"> fibs</span><span>(</span><span>n</span><span>)</span><span style="color: light-dark(#D73A49, #F97583);"> do</span></span>
 <span class="giallo-l"><span style="color: light-dark(#6F42C1, #B392F0);">  fibs</span><span>(</span><span>n</span><span>,</span><span> [</span><span style="color: light-dark(#005CC5, #79B8FF);">1</span><span>,</span><span style="color: light-dark(#005CC5, #79B8FF);"> 0</span><span>]</span><span>)</span></span>
@@ -525,7 +530,7 @@ response.</p>
 specify your prompt always with at least one example and be precise with the
 format you want.</p>
 <p>Example:</p>
-<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);"><code data-lang="elixir"><span class="giallo-l"><span style="color: light-dark(#032F62, #9ECBFF);">~s(</span><span style="color: light-dark(#032F62, #9ECBFF);">You should describe the parameters based on the spec given and give a small description of the</span></span>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="elixir"><span class="giallo-l"><span style="color: light-dark(#032F62, #9ECBFF);">~s(</span><span style="color: light-dark(#032F62, #9ECBFF);">You should describe the parameters based on the spec given and give a small description of the</span></span>
 <span class="giallo-l"><span style="color: light-dark(#032F62, #9ECBFF);"> following function.</span><span style="color: light-dark(#005CC5, #79B8FF);">\n</span><span style="color: light-dark(#005CC5, #79B8FF);">\n</span><span style="color: light-dark(#032F62, #9ECBFF);">Please do it in the following format given as an example, important do not</span></span>
 <span class="giallo-l"><span style="color: light-dark(#032F62, #9ECBFF);"> return the header of the function, do not return a explanation of the function, your output must</span></span>
 <span class="giallo-l"><span style="color: light-dark(#032F62, #9ECBFF);">be only the docs in the following format:</span><span style="color: light-dark(#005CC5, #79B8FF);">\n</span><span style="color: light-dark(#005CC5, #79B8FF);">\n</span><span style="color: light-dark(#032F62, #9ECBFF);">Returns the Transaction corresponding to</span></span>
@@ -568,7 +573,7 @@ AST manipulation.</p>
 according the talk recommendations, so we just need to use
 <code>Code.string_to_quote_with_comments</code> with some options and then after the AST
 manipulation use</p>
-<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);"><code data-lang="elixir"><span class="giallo-l"><span>ast</span></span>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="elixir"><span class="giallo-l"><span>ast</span></span>
 <span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">|&gt;</span><span style="color: light-dark(#6F42C1, #B392F0);"> quote_to_algebra</span><span>(</span><span style="color: light-dark(#005CC5, #79B8FF);">comments</span><span style="color: light-dark(#005CC5, #79B8FF);">:</span><span> comments</span><span>,</span><span style="color: light-dark(#D73A49, #F97583);"> ..</span><span>.</span><span>)</span></span>
 <span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">|&gt;</span><span style="color: light-dark(#6F42C1, #B392F0);"> Inspect</span><span>.</span><span style="color: light-dark(#6F42C1, #B392F0);">Algebra</span><span>.</span><span style="color: light-dark(#6F42C1, #B392F0);">format</span><span>(</span><span>max_line_width_configured</span><span>)</span></span>
 <span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">|&gt;</span><span style="color: light-dark(#6F42C1, #B392F0);"> IO</span><span>.</span><span style="color: light-dark(#6F42C1, #B392F0);">iodata_to_binary</span><span>(</span><span>)</span></span></code></pre>
@@ -585,7 +590,7 @@ of that function at compile time.</li>
 </ul>
 <p>Example:</p>
 <p><code>priv/lazy_doc/lazy_doc/docs_per_module.md</code></p>
-<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);"><code data-lang="markdown"><span class="giallo-l"><span>Returns a list of documentation for each function in the specified modules.</span></span>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="markdown"><span class="giallo-l"><span>Returns a list of documentation for each function in the specified modules.</span></span>
 <span class="giallo-l"></span>
 <span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);font-weight: bold;">##</span><span style="color: light-dark(#005CC5, #79B8FF);font-weight: bold;"> Parameters</span></span>
 <span class="giallo-l"></span>
@@ -594,7 +599,7 @@ of that function at compile time.</li>
 <span class="giallo-l"><span style="color: light-dark(#005CC5, #79B8FF);font-weight: bold;">##</span><span style="color: light-dark(#005CC5, #79B8FF);font-weight: bold;"> Description</span></span>
 <span class="giallo-l"><span> Retrieves the documentation for functions in the given modules using Elixir&#39;s introspection capabilities.</span></span></code></pre>
 <p><code>lib/lazy_doc.ex</code></p>
-<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);"><code data-lang="elixir"><span class="giallo-l"><span>  @</span><span>doc</span><span style="color: light-dark(#6F42C1, #B392F0);"> File</span><span>.</span><span style="color: light-dark(#6F42C1, #B392F0);">read!</span><span>(</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">priv/lazy_doc/lazy_doc/docs_per_module.md</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>)</span></span>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="elixir"><span class="giallo-l"><span>  @</span><span>doc</span><span style="color: light-dark(#6F42C1, #B392F0);"> File</span><span>.</span><span style="color: light-dark(#6F42C1, #B392F0);">read!</span><span>(</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">priv/lazy_doc/lazy_doc/docs_per_module.md</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>)</span></span>
 <span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">  def</span><span style="color: light-dark(#6F42C1, #B392F0);"> docs_per_module</span><span>(</span><span>modules</span><span>)</span><span style="color: light-dark(#D73A49, #F97583);"> do</span></span>
 <span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">    ..</span><span>.</span></span>
 <span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">  end</span><span> </span></span></code></pre>
@@ -632,7 +637,7 @@ building the product or the developers using your product and they are gonna be
 less prone to making mistakes.</p>
 <p>Writing LazyDoc, it allows me to learn about deep aspects of the Elixir core,
 Elixir AST and learn what weird stuff you can do. For example</p>
-<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);"><code data-lang="elixir"><span class="giallo-l"></span>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="elixir"><span class="giallo-l"></span>
 <span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">defmodule</span><span style="color: light-dark(#6F42C1, #B392F0);"> Hello</span><span style="color: light-dark(#D73A49, #F97583);"> do</span></span>
 <span class="giallo-l"></span>
 <span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">  defmodule</span><span style="color: light-dark(#6F42C1, #B392F0);"> Hello</span><span style="color: light-dark(#D73A49, #F97583);"> do</span></span>
@@ -664,10 +669,6 @@ hexdocs</a></p>
   <!-- Post Taxonomies -->
   
 <footer class="mt-12 flex flex-col">
-  <!---->
-  <!---->
-  <!---->
-  <!---->
   
   <div class="mb-2 flex flex-wrap">
     <span class="block-bg mb-1.5 mr-1.5 rounded-lg px-5 py-1.5">Tags </span>
@@ -690,14 +691,14 @@ hexdocs</a></p>
   
   <a
     class="block-hover-mask flex min-w-[50%] grow items-center rounded-l-md p-6 pr-3 font-semibold no-underline"
-    href="https:&#x2F;&#x2F;pmarquez.net&#x2F;async-processing&#x2F;"
+    href="https://pmarquez.net/async-processing/"
     ><span class="mr-1.5">←</span><span>Fang, async background processing for Rust.</span></a
   >
   <!---->
   
   <a
     class="block-hover-mask ml-auto flex min-w-[50%] grow items-center justify-end rounded-r-md p-6 pl-3 font-semibold no-underline"
-    href="https:&#x2F;&#x2F;pmarquez.net&#x2F;fibonacci-calculation&#x2F;"
+    href="https://pmarquez.net/fibonacci-calculation/"
     ><span>Fibonacci calculation at peak performance</span><span class="ml-1.5">→</span></a
   >
   
@@ -710,6 +711,7 @@ hexdocs</a></p>
 
   <!-- Page End inject -->
   
+
 </article>
 
     </main>
@@ -732,10 +734,12 @@ hexdocs</a></p>
   </div>
   <!-- Footer inject -->
   
+
 </footer>
 
 
     <!-- Body End inject -->
     
+
   </body>
 </html>

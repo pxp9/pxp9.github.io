@@ -32,7 +32,7 @@
   <meta property="og:title" content="Fang, async background processing for Rust." />
   <meta property="og:site_name" content="Software Engineer Oasis" />
   <meta property="og:description" content="Async background processing for rust with tokio and postgres" />
-  <meta property="og:url" content="https:&#x2F;&#x2F;pmarquez.net&#x2F;async-processing&#x2F;" />
+  <meta property="og:url" content="https://pmarquez.net/async-processing/" />
   
   <!---->
   
@@ -88,10 +88,11 @@
   
 
   <!-- Canonical -->
-  <link rel="canonical" href="https:&#x2F;&#x2F;pmarquez.net&#x2F;async-processing&#x2F;" />
+  <link rel="canonical" href="https://pmarquez.net/async-processing/" />
 
   <!-- Head inject -->
   
+
 </head>
 
   <body class="text-black duration-200 ease-out dark:text-white">
@@ -202,6 +203,7 @@
       </ul>
       <!-- Header Nav inject -->
       
+
     </nav>
     
   </div>
@@ -211,6 +213,7 @@
     <!-- Body Start inject -->
     
 
+
     <main
       class="prose prose-neutral relative mx-auto min-h-[calc(100%-9rem)] max-w-3xl break-words px-4 pb-16 pt-32 dark:prose-invert prose-pre:rounded-lg prose-img:rounded-lg"
     >
@@ -218,6 +221,7 @@
 <article>
   <!-- Page Start inject -->
   
+
 
   <header class="mb-16">
     <h1 class="!my-0 pb-2.5">Fang, async background processing for Rust.</h1>
@@ -236,6 +240,7 @@
   
   <!-- Page Info inject -->
   
+
 </div>
 
   </header>
@@ -395,7 +400,7 @@ Async provides significantly reduced CPU and memory overhead, especially for wor
 </ol>
 <p>Let's go over each step.</p>
 <h3 id="define-a-job">Define a job</h3>
-<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);"><code data-lang="rust"><span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">use</span><span style="color: light-dark(#6F42C1, #B392F0);"> fang</span><span style="color: light-dark(#D73A49, #F97583);">::</span><span style="color: light-dark(#6F42C1, #B392F0);">serde</span><span style="color: light-dark(#D73A49, #F97583);">::</span><span>{</span><span style="color: light-dark(#6F42C1, #B392F0);">Deserialize</span><span>,</span><span style="color: light-dark(#6F42C1, #B392F0);"> Serialize</span><span>}</span><span>;</span></span>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="rust"><span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">use</span><span style="color: light-dark(#6F42C1, #B392F0);"> fang</span><span style="color: light-dark(#D73A49, #F97583);">::</span><span style="color: light-dark(#6F42C1, #B392F0);">serde</span><span style="color: light-dark(#D73A49, #F97583);">::</span><span>{</span><span style="color: light-dark(#6F42C1, #B392F0);">Deserialize</span><span>,</span><span style="color: light-dark(#6F42C1, #B392F0);"> Serialize</span><span>}</span><span>;</span></span>
 <span class="giallo-l"></span>
 <span class="giallo-l"><span>#</span><span>[</span><span>derive</span><span>(</span><span style="color: light-dark(#6F42C1, #B392F0);">Serialize</span><span>,</span><span style="color: light-dark(#6F42C1, #B392F0);"> Deserialize</span><span>)</span><span>]</span></span>
 <span class="giallo-l"><span>#</span><span>[</span><span>serde</span><span>(</span><span style="color: light-dark(#D73A49, #F97583);">crate</span><span style="color: light-dark(#D73A49, #F97583);"> =</span><span style="color: light-dark(#032F62, #9ECBFF);"> &quot;</span><span style="color: light-dark(#032F62, #9ECBFF);">fang::serde</span><span style="color: light-dark(#032F62, #9ECBFF);">&quot;</span><span>)</span><span>]</span></span>
@@ -410,7 +415,7 @@ Async provides significantly reduced CPU and memory overhead, especially for wor
 <span class="giallo-l"><span>}</span></span></code></pre>
 <p>Fang re-exports <code>serde</code> so it's not required to add it to the <code>Cargo.toml</code> file</p>
 <h3 id="implement-the-asyncrunnable-trait">Implement the AsyncRunnable trait</h3>
-<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);"><code data-lang="rust"><span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">use</span><span style="color: light-dark(#6F42C1, #B392F0);"> fang</span><span style="color: light-dark(#D73A49, #F97583);">::</span><span>async_trait</span><span>;</span></span>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="rust"><span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">use</span><span style="color: light-dark(#6F42C1, #B392F0);"> fang</span><span style="color: light-dark(#D73A49, #F97583);">::</span><span>async_trait</span><span>;</span></span>
 <span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">use</span><span style="color: light-dark(#6F42C1, #B392F0);"> fang</span><span style="color: light-dark(#D73A49, #F97583);">::</span><span>typetag</span><span>;</span></span>
 <span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">use</span><span style="color: light-dark(#6F42C1, #B392F0);"> fang</span><span style="color: light-dark(#D73A49, #F97583);">::</span><span style="color: light-dark(#6F42C1, #B392F0);">AsyncRunnable</span><span>;</span></span>
 <span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">use</span><span style="color: light-dark(#6F42C1, #B392F0);"> std</span><span style="color: light-dark(#D73A49, #F97583);">::</span><span style="color: light-dark(#6F42C1, #B392F0);">time</span><span style="color: light-dark(#D73A49, #F97583);">::</span><span style="color: light-dark(#6F42C1, #B392F0);">Duration</span><span>;</span></span>
@@ -437,7 +442,7 @@ Async provides significantly reduced CPU and memory overhead, especially for wor
 <li>The <a rel="external" href="https://github.com/dtolnay/async-trait">async-trait</a> is used for implementing async traits</li>
 </ul>
 <h3 id="init-queue">Init queue</h3>
-<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);"><code data-lang="rust"><span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">use</span><span style="color: light-dark(#6F42C1, #B392F0);"> fang</span><span style="color: light-dark(#D73A49, #F97583);">::</span><span style="color: light-dark(#6F42C1, #B392F0);">asynk</span><span style="color: light-dark(#D73A49, #F97583);">::</span><span style="color: light-dark(#6F42C1, #B392F0);">async_queue</span><span style="color: light-dark(#D73A49, #F97583);">::</span><span style="color: light-dark(#6F42C1, #B392F0);">AsyncQueue</span><span>;</span></span>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="rust"><span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">use</span><span style="color: light-dark(#6F42C1, #B392F0);"> fang</span><span style="color: light-dark(#D73A49, #F97583);">::</span><span style="color: light-dark(#6F42C1, #B392F0);">asynk</span><span style="color: light-dark(#D73A49, #F97583);">::</span><span style="color: light-dark(#6F42C1, #B392F0);">async_queue</span><span style="color: light-dark(#D73A49, #F97583);">::</span><span style="color: light-dark(#6F42C1, #B392F0);">AsyncQueue</span><span>;</span></span>
 <span class="giallo-l"></span>
 <span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">let</span><span> max_pool_size</span><span style="color: light-dark(#D73A49, #F97583);">:</span><span style="color: light-dark(#6F42C1, #B392F0);"> u32</span><span style="color: light-dark(#D73A49, #F97583);"> =</span><span style="color: light-dark(#005CC5, #79B8FF);"> 2</span><span>;</span></span>
 <span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">let</span><span style="color: light-dark(#D73A49, #F97583);"> mut</span><span> queue</span><span style="color: light-dark(#D73A49, #F97583);"> =</span><span style="color: light-dark(#6F42C1, #B392F0);"> AsyncQueue</span><span style="color: light-dark(#D73A49, #F97583);">::</span><span style="color: light-dark(#6F42C1, #B392F0);">builder</span><span>(</span><span>)</span></span>
@@ -445,7 +450,7 @@ Async provides significantly reduced CPU and memory overhead, especially for wor
 <span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">    .</span><span style="color: light-dark(#6F42C1, #B392F0);">max_pool_size</span><span>(</span><span>max_pool_size</span><span>)</span></span>
 <span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">    .</span><span style="color: light-dark(#6F42C1, #B392F0);">duplicated_tasks</span><span>(</span><span style="color: light-dark(#005CC5, #79B8FF);">true</span><span>)</span></span>
 <span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">    .</span><span style="color: light-dark(#6F42C1, #B392F0);">build</span><span>(</span><span>)</span><span>;</span></span></code></pre><h3 id="start-workers">Start workers</h3>
-<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);"><code data-lang="rust"><span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">use</span><span style="color: light-dark(#6F42C1, #B392F0);"> fang</span><span style="color: light-dark(#D73A49, #F97583);">::</span><span style="color: light-dark(#6F42C1, #B392F0);">asynk</span><span style="color: light-dark(#D73A49, #F97583);">::</span><span style="color: light-dark(#6F42C1, #B392F0);">async_worker_pool</span><span style="color: light-dark(#D73A49, #F97583);">::</span><span style="color: light-dark(#6F42C1, #B392F0);">AsyncWorkerPool</span><span>;</span></span>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="rust"><span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">use</span><span style="color: light-dark(#6F42C1, #B392F0);"> fang</span><span style="color: light-dark(#D73A49, #F97583);">::</span><span style="color: light-dark(#6F42C1, #B392F0);">asynk</span><span style="color: light-dark(#D73A49, #F97583);">::</span><span style="color: light-dark(#6F42C1, #B392F0);">async_worker_pool</span><span style="color: light-dark(#D73A49, #F97583);">::</span><span style="color: light-dark(#6F42C1, #B392F0);">AsyncWorkerPool</span><span>;</span></span>
 <span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">use</span><span style="color: light-dark(#6F42C1, #B392F0);"> fang</span><span style="color: light-dark(#D73A49, #F97583);">::</span><span style="color: light-dark(#6F42C1, #B392F0);">NoTls</span><span>;</span></span>
 <span class="giallo-l"></span>
 <span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">let</span><span style="color: light-dark(#D73A49, #F97583);"> mut</span><span> pool</span><span style="color: light-dark(#D73A49, #F97583);">:</span><span style="color: light-dark(#6F42C1, #B392F0);"> AsyncWorkerPool</span><span>&lt;</span><span style="color: light-dark(#6F42C1, #B392F0);">AsyncQueue</span><span>&lt;</span><span style="color: light-dark(#6F42C1, #B392F0);">NoTls</span><span>&gt;</span><span>&gt;</span><span style="color: light-dark(#D73A49, #F97583);"> =</span><span style="color: light-dark(#6F42C1, #B392F0);"> AsyncWorkerPool</span><span style="color: light-dark(#D73A49, #F97583);">::</span><span style="color: light-dark(#6F42C1, #B392F0);">builder</span><span>(</span><span>)</span></span>
@@ -454,7 +459,7 @@ Async provides significantly reduced CPU and memory overhead, especially for wor
 <span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">    .</span><span style="color: light-dark(#6F42C1, #B392F0);">build</span><span>(</span><span>)</span><span>;</span></span>
 <span class="giallo-l"></span>
 <span class="giallo-l"><span>pool</span><span style="color: light-dark(#D73A49, #F97583);">.</span><span style="color: light-dark(#6F42C1, #B392F0);">start</span><span>(</span><span>)</span><span style="color: light-dark(#D73A49, #F97583);">.</span><span style="color: light-dark(#D73A49, #F97583);">await</span><span>;</span></span></code></pre><h3 id="insert-tasks">Insert tasks</h3>
-<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);"><code data-lang="rust"><span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">let</span><span> task</span><span style="color: light-dark(#D73A49, #F97583);"> =</span><span style="color: light-dark(#6F42C1, #B392F0);"> MyTask</span><span style="color: light-dark(#D73A49, #F97583);">::</span><span style="color: light-dark(#6F42C1, #B392F0);">new</span><span>(</span><span style="color: light-dark(#005CC5, #79B8FF);">0</span><span>)</span><span>;</span></span>
+<pre class="giallo" style="color-scheme: light dark; color: light-dark(#24292E, #E1E4E8); background-color: light-dark(#FFFFFF, #24292E);" ><code data-lang="rust"><span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">let</span><span> task</span><span style="color: light-dark(#D73A49, #F97583);"> =</span><span style="color: light-dark(#6F42C1, #B392F0);"> MyTask</span><span style="color: light-dark(#D73A49, #F97583);">::</span><span style="color: light-dark(#6F42C1, #B392F0);">new</span><span>(</span><span style="color: light-dark(#005CC5, #79B8FF);">0</span><span>)</span><span>;</span></span>
 <span class="giallo-l"></span>
 <span class="giallo-l"><span>queue</span></span>
 <span class="giallo-l"><span style="color: light-dark(#D73A49, #F97583);">    .</span><span style="color: light-dark(#6F42C1, #B392F0);">insert_task</span><span>(</span><span style="color: light-dark(#D73A49, #F97583);">&amp;</span><span>task1</span><span style="color: light-dark(#D73A49, #F97583);"> as</span><span style="color: light-dark(#D73A49, #F97583);"> &amp;</span><span style="color: light-dark(#D73A49, #F97583);">dyn</span><span style="color: light-dark(#6F42C1, #B392F0);"> AsyncRunnable</span><span>)</span></span>
@@ -483,10 +488,6 @@ Async provides significantly reduced CPU and memory overhead, especially for wor
   <!-- Post Taxonomies -->
   
 <footer class="mt-12 flex flex-col">
-  <!---->
-  <!---->
-  <!---->
-  <!---->
   
   <div class="mb-2 flex flex-wrap">
     <span class="block-bg mb-1.5 mr-1.5 rounded-lg px-5 py-1.5">Tags </span>
@@ -510,7 +511,7 @@ Async provides significantly reduced CPU and memory overhead, especially for wor
   
   <a
     class="block-hover-mask ml-auto flex min-w-[50%] grow items-center justify-end rounded-r-md p-6 pl-3 font-semibold no-underline"
-    href="https:&#x2F;&#x2F;pmarquez.net&#x2F;lazy-doc&#x2F;"
+    href="https://pmarquez.net/lazy-doc/"
     ><span>Lazy Doc, Your documentation tool has arrived.</span><span class="ml-1.5">→</span></a
   >
   
@@ -523,6 +524,7 @@ Async provides significantly reduced CPU and memory overhead, especially for wor
 
   <!-- Page End inject -->
   
+
 </article>
 
     </main>
@@ -545,10 +547,12 @@ Async provides significantly reduced CPU and memory overhead, especially for wor
   </div>
   <!-- Footer inject -->
   
+
 </footer>
 
 
     <!-- Body End inject -->
     
+
   </body>
 </html>
